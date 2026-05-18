@@ -1,0 +1,131 @@
+class Pila:
+
+    def __init__(self):
+        self.datos = []
+
+    def apilar(self, dato):
+        self.datos.append(dato)
+
+    def desapilar(self):
+        if not self.pila_vacia():
+            return self.datos.pop()
+
+    def pila_vacia(self):
+        return len(self.datos) == 0
+
+
+# ---------------- EJERCICIO 20 ----------------
+
+def ejercicio_20():
+
+    pila_movimientos = Pila()
+
+    opuestos = {
+        "norte": "sur",
+        "sur": "norte",
+        "este": "oeste",
+        "oeste": "este",
+        "noreste": "suroeste",
+        "noroeste": "sureste",
+        "sureste": "noroeste",
+        "suroeste": "noreste"
+    }
+
+    cantidad = int(input("Ingrese la cantidad de movimientos: "))
+
+    for i in range(cantidad):
+
+        direccion = input("Ingrese dirección: ").lower()
+        pasos = int(input("Ingrese cantidad de pasos: "))
+
+        pila_movimientos.apilar((direccion, pasos))
+
+    print("\nSecuencia para volver al punto de partida:\n")
+
+    while not pila_movimientos.pila_vacia():
+
+        direccion, pasos = pila_movimientos.desapilar()
+
+        print(pasos, "pasos hacia", opuestos[direccion])
+
+
+# ---------------- EJERCICIO 24 ----------------
+
+def ejercicio_24():
+
+    pila_personajes = Pila()
+    pila_auxiliar = Pila()
+
+    personajes = [
+        ("Iron Man", 10),
+        ("Rocket Raccoon", 6),
+        ("Groot", 5),
+        ("Black Widow", 8),
+        ("Capitan America", 9),
+        ("Doctor Strange", 4),
+        ("Gamora", 5),
+        ("Drax", 4),
+        ("Captain Marvel", 3)
+    ]
+
+    for personaje in personajes:
+        pila_personajes.apilar(personaje)
+
+    posicion = 1
+
+    print("\nA) Posición de Rocket Raccoon y Groot:\n")
+
+    while not pila_personajes.pila_vacia():
+
+        nombre, peliculas = pila_personajes.desapilar()
+
+        if nombre == "Rocket Raccoon" or nombre == "Groot":
+            print(nombre, "está en la posición", posicion)
+
+        pila_auxiliar.apilar((nombre, peliculas))
+
+        posicion += 1
+
+    print("\nB) Personajes que participaron en más de 5 películas:\n")
+
+    while not pila_auxiliar.pila_vacia():
+
+        nombre, peliculas = pila_auxiliar.desapilar()
+
+        if peliculas > 5:
+            print(nombre, "-", peliculas, "películas")
+
+        pila_personajes.apilar((nombre, peliculas))
+
+    print("\nC) Películas en las que participó Black Widow:\n")
+
+    while not pila_personajes.pila_vacia():
+
+        nombre, peliculas = pila_personajes.desapilar()
+
+        if nombre == "Black Widow":
+            print(nombre, "participó en", peliculas, "peliculas")
+
+        pila_auxiliar.apilar((nombre, peliculas))
+
+    print("\nD) Personajes cuyos nombres empiezan con C, D y G:\n")
+
+    while not pila_auxiliar.pila_vacia():
+
+        nombre, peliculas = pila_auxiliar.desapilar()
+
+        if nombre[0] == "C" or nombre[0] == "D" or nombre[0] == "G":
+            print(nombre)
+
+        pila_personajes.apilar((nombre, peliculas))
+
+
+# ---------------- EJECUCION ----------------
+
+print("EJERCICIO 20\n")
+ejercicio_20()
+
+print("\n----------------------------\n")
+
+print("EJERCICIO 24\n")
+ejercicio_24()
